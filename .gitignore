@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+logs/*.out
+
+tests/experiment_output/
+
+
+cache/*
+
+
+.env
+internal/
+
+
+.DS_Store
+.idea/

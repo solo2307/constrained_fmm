@@ -1,0 +1,36 @@
+[project]
+name = "gps-map-matching"
+version = "0.1.0"
+description = "Map-match bulk GPS points in an area of interest to OSM roads (ohsome API, FMM), locally or on a Slurm cluster"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0",
+    "geopandas>=1.2",
+    "numpy>=2.5",
+    "pandas>=3.0",
+    "pyarrow>=18",
+    "requests>=2.32",
+    "scipy>=1.18",
+    "shapely>=2.2",
+]
+
+[project.optional-dependencies]
+geofabrik = ["osmium>=4.3"]  # only for gps-roads-geofabrik, the fallback without the ohsome API
+
+[project.scripts]
+gps-roads = "scripts.download_roads:main"
+gps-roads-geofabrik = "scripts.download_roads_geofabrik:main"
+gps-partition = "scripts.partition_gps:main"
+gps-match = "scripts.match_gps:main"
+gps-export = "scripts.export_matches:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["gps_map_matching", "scripts"]
+
+[dependency-groups]
+dev = ["pytest>=9.0"]
